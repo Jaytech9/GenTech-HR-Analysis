@@ -125,7 +125,7 @@ It enables HR professionals to:
 
 ## 📬 Contact Information
 
-**Project Author:** Mildred Mawuenatseh  
+**Project Author:** Jones Kwamehene  
 - 📧 **Email:** [joneskwamehene@gmail.com](mailto:mildredmawuenatseh2019@gmail.com)  
 - 💼 **LinkedIn:** [https://www.linkedin.com/in/jones-kwamehene-885a6a25a/](http://www.linkedin.com/in/mildred-tseh-971290230)
 
