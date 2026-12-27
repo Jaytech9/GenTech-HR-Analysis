@@ -1,136 +1,71 @@
 # GenTech HR Dashboard
 
-## 📊 Project Overview
-The **GenTech HR Dashboard** is an Excel-based analytics project designed to provide actionable insights into employee data across departments.  
-It visualizes key HR metrics such as **total compensation**, **salary distribution**, **training participation**, and **experience levels**.  
-The objective is to empower HR professionals with data-driven insights for **strategic decision-making**, **fair pay evaluation**, and **training optimization**.
+An HR analytics project for **GenTech** (74 employees, 5 departments). It answers how pay, training and experience differ across the company, and asks the question that matters most for HR: **what drives performance?**
 
----
+**Built with:** Excel (pivot tables, slicers, interactive dashboard) · Python (Pandas, SciPy, Matplotlib) for checking the numbers and deeper analysis.
 
-## 📈 Visuals and Their Representations
+![GenTech HR Dashboard in Excel](images/00_excel_dashboard.jpeg)
 
-### 00 🏢 Over View. Total Compensation By Department
-Displays the **Over view of the Dashboaard** 
+## Key findings
 
+1. **Performance is the biggest issue.** 58% of employees are rated *Needs Improvement*, and the average rating is 2.35 out of 5. Only 16% are *High Performers*.
+2. **Pay is not linked to performance.** Salary barely changes with rating (Spearman ρ = 0.03), so pay doesn't reward results.
+3. **Training spend doesn't show up in performance.** £53,300 went on training (about £720 per employee), with no link to ratings (ρ = 0.04). Technical Tools, the most taken course, has the fewest high performers (5%).
+4. **Marketing pays most, Development least:** £48,612 vs £41,542 average total compensation, a gap of £7,070.
+5. **IT Support performs best** (average rating 2.7, and only 36% *Needs Improvement*), even though its pay is below the company average.
+6. **Content Creators (£56,667), Recruiters (£51,667) and Analysts (£51,111)** are the best-paid roles. **DevOps and Software Engineers** are the lowest (£40,000).
 
-### 1 🏢 Avg. Total Compensation By Department
-Displays the **average total compensation** across different departments, allowing HR to assess salary distribution and pay equity.  
-Helps identify which departments have higher compensation and whether it aligns with organizational priorities.
+## Questions and answers
 
-### 2 🧑‍🏫 Number of Employees per Training Category
-Shows participation rates in various **training programs** such as Leadership, Project Management, Technical, and Teamwork.  
-Useful for measuring employee engagement and identifying underrepresented training areas.
+| Question | Answer |
+|---|---|
+| Which department has the highest average total compensation? | Marketing, £48,612, followed by Finance (£47,433) and HR (£46,433) |
+| Are there salary gaps across roles? | Yes. Average salary ranges from £40,000 (DevOps, Software Engineer) to £56,667 (Content Creator) |
+| How many employees take part in each training area? | Technical Tools 20, Project Management 18, Technical 17, Leadership 17, Teamwork 2 |
+| How does experience vary by role? | Technicians have the longest tenure (5.4 years) and Content Creators (3.0) and SEO Specialists (3.3) the shortest |
+| **What drives performance?** | Not pay (ρ = 0.03), not training cost (ρ = 0.04), and only weakly tenure (ρ = 0.13, not significant) |
 
-###  3 💷 Avg. Salary By Role
-Highlights **salary differences** across job roles, providing visibility into compensation fairness and identifying potential pay gaps.
+## Charts
 
+| | |
+|---|---|
+| ![Compensation by department](images/01_compensation_by_department.png) | ![Salary by role](images/02_salary_by_role.png) |
+| ![Performance by department](images/03_performance_by_department.png) | ![Salary vs performance](images/04_salary_vs_performance.png) |
+| ![Training participation](images/05_training_participation.png) | |
 
-###  4 ⏳ Avg. Experience By Role
-Illustrates the **average years of experience** for each job role, supporting workforce planning and retention initiatives.
+## Recommendations
 
----
+1. **Make performance the priority.** With 58% below standard, set clear goals per role and run quarterly reviews. Learn from IT Support, which has the fewest low performers.
+2. **Link pay to results.** Add a performance component, such as a bonus for ratings 4–5, so pay rewards contribution, not just role.
+3. **Measure training impact.** Track ratings before and after each course, and review Technical Tools, which has high uptake and few high performers.
+4. **Review engineering pay.** DevOps and Software Engineers earn the least despite high market demand. Benchmark them to reduce turnover risk.
+5. **Grow Teamwork training.** Only 2 employees took it.
 
-## 📂 Source of Data
-The dataset originates from **GenTech’s internal HR records**, which include:
-- Employee salary details  
-- Department classifications  
-- Training participation data  
-- Years of experience  
+## Data and method
 
-Pivot tables were used to summarize and analyze these metrics, which were then visualized using interactive Excel dashboards.
+- **Data:** GenTech HR records with employee ID, department, role, salary (£), years with the company, performance rating (1–5), last training course and its cost, and total compensation (salary + training cost).
+- **Excel:** pivot tables and slicers feed the interactive **Dashboard** sheet. The **Summary** sheet gives headcount, average salary and average rating per department.
+- **Python** ([`notebooks/hr_analysis.ipynb`](notebooks/hr_analysis.ipynb)): checks the Excel numbers, cleans the data, adds the performance analysis and creates the charts in `images/`.
 
----
+### Data quality fixes (December 2026)
 
-## ❓ Key Questions Addressed
-1. Which department has the **highest average total compensation**?  
-2. Are there any **salary discrepancies** across roles?  
-3. What is the **level of employee participation** in training programs?  
-4. How does **experience vary** across different job roles?  
+- One department entered as `marketing` was corrected to `Marketing`, and a name typo (`Emloyee 1`) was fixed.
+- The Summary sheet's *Average Performance Rating* was averaging *Years with Company* by mistake. It now averages the rating column and shows one decimal place.
+- The pivot tables refresh automatically when the file opens, so they pick up these fixes.
 
----
+**Limits:** 74 employees is a small sample, and some roles appear in unexpected departments (for example, Accountants in Development). Read role-by-department patterns with care. Correlation does not prove cause.
 
-## 🔍 Key Insights
+## How to use
 
-### 💰 Average Total Compensation by Department
-- **Marketing** leads with the highest average compensation (£48,611.76).  
-- Followed by **Finance** (£47,433.33) and **HR** (£46,433.33).  
-- **Development** and **IT Support** trail with lower averages (£41,542.10 and £43,900).  
+1. Download **`GenTech_HR_Analytics.xlsx`** and open it in Excel. Click **Enable Editing** so the pivot tables refresh.
+2. Open the **Dashboard** sheet and use the **Department** slicer to filter all charts.
+3. To rerun the Python analysis:
+   ```bash
+   pip install -r requirements.txt
+   jupyter notebook notebooks/hr_analysis.ipynb
+   ```
 
-![Average Compensation by Department](Pic0001.jpeg)
+## Author
 
----
-
-### 🧑‍💻 Salary Insights by Role
-- **Highest-paying roles**: Content Creator (£56,666.67), Analyst (£51,111.11), Accountant (£45,000).  
-- **Lowest-paying roles**: DevOps Engineer (£40,000), Financial Analyst (£40,833.33).  
-
-![Average Salary by Role](Pic2.jpeg)
-
----
-
-### 🎓 Training Participation
-- **Technical** and **Technical Tools** trainings had the **highest participation** (20+ employees).  
-- **Leadership** and **Project Management** trainings had moderate participation.  
-- **Teamwork** training recorded the **lowest participation**.
-
-![Training Participation](Pic3.jpeg)
-
----
-
-### 🧠 Experience by Role
-- **Technicians**, **Software Engineers**, and **SEO Specialists** show the **highest experience levels**.  
-- **Recruiters** and **Analysts** have comparatively less experience, suggesting a younger or newer workforce segment.  
-
-![Experience by Role](pic1.jpeg)
-
----
-
-## 💡 Recommendations
-
-1. **Review Salary Structures:**  
-   Departments like Development and IT Support have lower compensation despite technical demands.  
-   Benchmark these salaries with industry standards to improve fairness.
-
-2. **Boost Teamwork Training Participation:**  
-   Encourage higher engagement through incentives, gamified learning, or cross-department workshops.
-
-3. **Retain Experienced Employees:**  
-   Offer career advancement pathways, mentorship programs, and retention bonuses to reduce turnover in key technical roles.
-
-4. **Re-evaluate DevOps Engineer Compensation:**  
-   Given its market demand, adjust compensation to attract and retain top talent.
-
----
-
-## 🖥️ Dashboard Overview
-The **GenTech HR Dashboard** consolidates all key HR metrics in one interactive Excel interface.  
-It enables HR professionals to:
-- Compare compensation across departments  
-- Analyze role-based salary and experience trends  
-- Monitor training participation patterns  
-- Support data-driven HR planning  
-
-![GenTech HR Dashboard Overview](Pic3.jpeg)
-
----
-
-## ⚙️ How to Use This Report
-
-1. Download the Excel file **`GenTech_HR_Analytics.xlsx`**.  
-2. Open it in Microsoft Excel (or any compatible software).  
-3. Use the **Dashboard** tab to explore insights visually.  
-4. Navigate through **Pivot Tables** and **Summary Sheets** for deeper data exploration.  
-
----
-
-## 📬 Contact Information
-
-**Project Author:** Jones Kwamehene  
-- 📧 **Email:** [joneskwamehene@gmail.com](mailto:mildredmawuenatseh2019@gmail.com)  
-- 💼 **LinkedIn:** [https://www.linkedin.com/in/jones-kwamehene-885a6a25a/](http://www.linkedin.com/in/mildred-tseh-971290230)
-
----
-
-### 🌟 Final Note
-This dashboard serves as a **powerful HR analytics tool**, enabling **GenTech** to promote transparency, improve training effectiveness, and ensure equitable pay across the organization.  
-It bridges the gap between raw HR data and meaningful insights for smarter business decisions.
+**Jones Yaw Kwamehene**, Agri-Climate Data Analyst
+[LinkedIn](https://www.linkedin.com/in/jones-kwamehene-885a6a25a) · [jaytech9.com](https://jaytech9.com) · [joneskwamehene@gmail.com](mailto:joneskwamehene@gmail.com)
